@@ -117,7 +117,7 @@ class TerrainGenerator:
             z_scale: Optional[float] = None,
             smooth_sigma: Optional[float] = None,
             enhance: Optional[bool] = None,
-            uv_tile_scale: float = 10.0,
+            uv_tile_scale: float = 1.0,
     ) -> Tuple[Path, dict]:
         """Create terrain meshes (OBJ for visual, STL for collision/height sampling)."""
         scale_factor = scale_factor if scale_factor is not None else self.config.scale_factor
@@ -372,7 +372,7 @@ class TerrainGenerator:
             z_scale: Optional[float] = None,
             smooth_sigma: Optional[float] = None,
             enhance: Optional[bool] = None,
-            uv_tile_scale: float = 10.0,
+            uv_tile_scale: float = 1.0,
     ) -> Path:
         """Full terrain pipeline."""
         logger.info("Starting terrain generation...")
