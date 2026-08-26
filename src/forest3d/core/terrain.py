@@ -155,7 +155,13 @@ class TerrainGenerator:
                 world_y = y * pixel_height * scale_factor
                 world_z = elevation[y, x] * z_scale
                 vertices.append([world_x, world_y, world_z])
-                uvs.append([(x / (cols - 1)) * uv_tile_scale, (y / (rows - 1)) * uv_tile_scale])
+                # Raster rows run top-to-bottom, while OBJ texture V runs
+                # bottom-to-top. Invert V so an unmodified raster texture
+                # remains registered with the DEM it was generated from.
+                uvs.append([
+                    (x / (cols - 1)) * uv_tile_scale,
+                    (1.0 - (y / (rows - 1))) * uv_tile_scale,
+                ])
 
         faces = []
         for y in range(rows - 1):
